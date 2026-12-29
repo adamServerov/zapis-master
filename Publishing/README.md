@@ -1,6 +1,8 @@
 # Publishing Okoshko: START HERE
 
-One folder per platform. Each has the icon, pictures, texts and a step-by-step guide.
+One folder per platform. Each has the app file, icon, pictures, texts and a step-by-step guide.
+
+**The app files here are version 1.0.0, signed and accepted by an Android 15 emulator test.** The Buy buttons in them do not work yet, because there are no payment links. Finish steps 1–4 below before you publish anywhere that sells Premium.
 
 | Order | Platform | Can you do it now? |
 |---|---|---|
