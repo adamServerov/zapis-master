@@ -1,0 +1,33 @@
+Barber|Барбер
+shot:2-hours
+Next|Дальше
+shot:3-premium
+Turn on for 14|Включить на 14
+shot:4-day
+New visit|Новая запись
+wait:2
+Name or phone|Имя или телефон
+type:Ruslan
+wait:1
+shot:5-keyboard
+New client|Новый клиент
+Add client|Добавить клиента
+Haircut and beard|Стрижка и борода
+key:4
+wait:1
+shot:6-visit
+Save|Сохранить
+wait:3
+shot:7-saved
+Allow|Разрешить
+wait:2
+alarms
+Free|Окошки
+wait:2
+shot:8-windows
+Share|Поделиться
+wait:4
+shot:9-share
+key:4
+restart
+shot:10-restarted

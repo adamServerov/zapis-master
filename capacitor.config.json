@@ -1,0 +1,9 @@
+{
+  "appId": "app.okoshko",
+  "appName": "Окошко",
+  "webDir": "www",
+  "backgroundColor": "#F5F3ECff",
+  "loggingBehavior": "debug",
+  "zoomEnabled": false,
+  "android": { "webContentsDebuggingEnabled": false }
+}

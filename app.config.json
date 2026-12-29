@@ -1,0 +1,18 @@
+{
+  "appId": "app.okoshko",
+  "appName": "Окошко",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "keyPrefix": "OK",
+  "priceMonth": 199,
+  "priceYear": 1490,
+  "developer": "",
+  "supportEmail": "",
+  "privacyUrl": "",
+  "buyMonthUrl": "",
+  "buyYearUrl": "",
+  "keyPublic": {
+    "x": "X8vHL5NeHZtFk5EAovGeTDxfeWfc7nekpMnSvHWuGZ4",
+    "y": "bru55RV5zHr0r-0QgpkjpDNMuaqIE4LW8SdujzDaEFE"
+  }
+}

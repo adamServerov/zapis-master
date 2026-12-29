@@ -1,0 +1,54 @@
+name: Build app
+# Makes the Android files for the stores and the web version, tests them on an emulator and saves them in the "builds" branch.
+# With the secrets SIGNING_KEY_BASE64 and SIGNING_PASSWORD the files are signed; without them they are marked UNSIGNED.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['src/**', 'static/**', 'android/**', 'tools/android/**', 'build.mjs', 'app.config.json', 'package.json', '.github/workflows/build.yml']
+concurrency: { group: build, cancel-in-progress: true }
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci && npm test
+      - name: Signing key
+        env: { KEY: '${{ secrets.SIGNING_KEY_BASE64 }}', PASS: '${{ secrets.SIGNING_PASSWORD }}' }
+        run: |
+          mkdir -p out
+          if [ -n "$KEY" ]; then echo "$KEY" | base64 -d > "$RUNNER_TEMP/key.jks"; { echo "SIGNING_FILE=$RUNNER_TEMP/key.jks"; echo "SIGNING_PASSWORD=$PASS"; echo "SIGNING_ALIAS=$(node -p "require('./package.json').name")"; echo "MARK="; } >> $GITHUB_ENV; else echo "MARK=-UNSIGNED" >> $GITHUB_ENV; echo "::warning::No signing key in Secrets: the files are not signed"; fi
+      - name: Build both editions
+        run: |
+          N=$(node -p "require('./package.json').name"); V=$(node -p "require('./app.config.json').version"); echo "ID=$(node -p "require('./app.config.json').appId")" >> $GITHUB_ENV; chmod +x android/gradlew
+          for e in store play; do
+            node build.mjs --edition=$e && npx cap sync android
+            (cd android && ./gradlew --no-daemon -q :app:assembleRelease :app:bundleRelease)
+            cp $(ls android/app/build/outputs/apk/release/*.apk | head -1) out/$N-$e-$V$MARK.apk
+            cp android/app/build/outputs/bundle/release/app-release.aab out/$N-$e-$V$MARK.aab
+          done
+          node build.mjs --edition=store --out=out/web
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); cp $BT/lib/apksigner.jar out/
+          keytool -genkeypair -keystore t.jks -alias t -keyalg RSA -validity 30 -storepass testtest -keypass testtest -dname CN=test 2>/dev/null
+          $BT/apksigner sign --ks t.jks --ks-pass pass:testtest --out test.apk out/$N-store-$V$MARK.apk
+          $BT/aapt2 dump badging test.apk > out/badging.txt; $BT/aapt2 dump permissions test.apk >> out/badging.txt; cat out/badging.txt; ls -la out
+      - name: Allow the emulator to use KVM
+        run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Try the app on an emulator
+        id: emu
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with: { api-level: 35, target: google_apis, arch: x86_64, profile: pixel_6, disable-animations: true, script: 'bash tools/android/smoke.sh $ID' }
+      - name: Save to the builds branch
+        if: always()
+        run: |
+          echo "${{ steps.emu.outcome }}" > out/emulator-result.txt
+          cd out && git init -q -b builds && git config user.name "build" && git config user.email "build@users.noreply.github.com" && git add -A && git commit -qm "Build ${{ github.sha }}" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" builds
+      - if: steps.emu.outcome != 'success'
+        run: exit 1

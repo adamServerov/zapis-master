@@ -1,0 +1,15 @@
+node_modules/
+www/
+sold-keys.csv
+*.pem
+*.jks
+*.keystore
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+out/
+test.apk
+t.jks
+android/app/src/main/assets/public/
+.idea/
