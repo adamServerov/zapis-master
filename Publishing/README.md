@@ -13,7 +13,10 @@ One folder per platform. Each has the app file, icon, pictures, texts and a step
 | 5 | [NashStore](NashStore/) | Needs self-employed, ИП or company status |
 | 6 | [Google Play](Google-Play/) | Slow: $25 and 12 testers for 14 days. Free edition only |
 | 7 | [Huawei AppGallery](Huawei-AppGallery/) | Once your developer account is approved |
-| 8 | [Samsung Galaxy Store](Samsung-Galaxy-Store/) | Only with a registered company |
+| 8 | [Microsoft Store](Microsoft-Store/) | After the website is on, if registration accepts your country |
+| 9 | [Samsung Galaxy Store](Samsung-Galaxy-Store/) | Only with a registered company |
+
+Posts, banners and videos are in [Promotion](Promotion/).
 
 Rules were checked on 29–30 December 2026. If a store shows something different, trust the store.
 
