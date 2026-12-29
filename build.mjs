@@ -1,5 +1,5 @@
-import { build, context } from 'esbuild';
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync, copyFileSync, existsSync } from 'node:fs';
+import { build } from 'esbuild';
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync, copyFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 const require = createRequire(import.meta.url);
@@ -7,7 +7,7 @@ const conf = JSON.parse(readFileSync('app.config.json'));
 const edition = process.argv.find(a => a.startsWith('--edition='))?.slice(10) || 'store';
 const out = process.argv.find(a => a.startsWith('--out='))?.slice(6) || 'www';
 rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true });
-const { default: lucide } = { default: JSON.parse(readFileSync(require.resolve('@iconify-json/lucide/icons.json'))) };
+const lucide = JSON.parse(readFileSync(require.resolve('@iconify-json/lucide/icons.json')));
 const icons = { name: 'icons', setup(b) {
   b.onResolve({ filter: /^icons$/ }, () => ({ path: 'icons', namespace: 'icons' }));
   b.onLoad({ filter: /.*/, namespace: 'icons' }, () => {
