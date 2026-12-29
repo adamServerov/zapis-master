@@ -1,0 +1,25 @@
+NAME
+Okoshko: client booking
+
+SHORT DESCRIPTION
+Bookings, clients, reminders and a picture of your free times.
+
+FULL DESCRIPTION
+Okoshko is an appointment book for people who work on their own: barbers, nail and brow artists, massage therapists, car detailers and tutors.
+
+SEE YOUR DAY
+Visits sit on a timeline and free gaps are highlighted. Tap a gap to book a client. The app warns you if the time is taken.
+
+A PICTURE OF YOUR FREE TIMES
+The app puts your free times for the next days into a neat picture. Post it to a story, a status or a chat.
+
+REMINDERS
+In the evening the app reminds you about tomorrow. Tap a client and your SMS app or messenger opens with the text ready. You press send.
+
+CLIENTS AND INCOME
+Phone number, notes and visit history for every client. Monthly income and average price.
+
+Works without internet or an account. No ads. Clients and visits are stored only on your phone, and you can save a backup file.
+
+WHAT'S NEW
+First version: calendar, clients, reminders, free times picture and income.
