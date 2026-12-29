@@ -100,9 +100,11 @@ function DayTab() {
     {day === today() && !PLAY && due.length > 0 && <button type="button" class="banner soft" onClick={needPremium('due', () => open('DueList'))}><I i="user-round-check" /><span><b>{L(`Пора позвать: ${due.length}`, `Time to invite: ${due.length}`)}</b><small>{L('Эти клиенты давно не были', 'These clients have not been for a while')}</small></span><I i="chevron-right" s={18} /></button>}
     {!hours && !list.length ? <Empty title={L('Выходной', 'Day off')} text={L('В этот день вы не работаете. Клиента всё равно можно записать.', 'You are not working this day. You can still book a client.')}><Btn kind="main" i="plus" onClick={() => open('VisitEdit', { date: day, start: 600 })}>{L('Записать', 'Book')}</Btn>{S.settings.daysOff.includes(day) && <Btn onClick={() => setSettings({ daysOff: S.settings.daysOff.filter(x => x !== day) })}>{L('Сделать рабочим', 'Make it a working day')}</Btn>}</Empty>
       : <Timeline day={day} list={list} hours={hours} gaps={gaps} />}
-    <button type="button" class="fab" aria-label={L('Новая запись', 'New visit')} onClick={() => open('VisitEdit', { date: day, start: gaps[0]?.[0] ?? 600 })}><I i="plus" s={26} /><span>{L('Записать', 'Book')}</span></button>
+    <button type="button" class="fab" aria-label={L('Новая запись', 'New visit')} onClick={() => open('VisitEdit', nextFree(day))}><I i="plus" s={26} /><span>{L('Записать', 'Book')}</span></button>
   </main>;
 }
+// When today is already full or over, a new visit starts on the next day with free time.
+const nextFree = day => { if (day === today()) for (let i = 0; i < 14; i++) { const d = C.addDays(day, i), g = C.freeGaps(S, d)[0]; if (g) return { date: d, start: g[0] }; } return { date: day, start: C.freeGaps(S, day)[0]?.[0] ?? 600 }; };
 const PX = 1.15;
 function Timeline({ day, list, hours, gaps }) {
   const shown = list.filter(v => v.status !== 'canceled');
@@ -212,7 +214,7 @@ function ClientsTab() {
 }
 function ClientView({ id }) {
   useStore(); const c = S.clients.find(x => x.id === id); if (!c) return null; const i = C.clientInfo(S, id);
-  return <Sheet full title={c.name} foot={<><Btn i="pencil" onClick={() => open('ClientEdit', { id })}>{L('Изменить', 'Edit')}</Btn><Btn kind="main" i="plus" onClick={() => open('VisitEdit', { clientId: id, date: today(), start: C.freeGaps(S, today())[0]?.[0] ?? 600, serviceIds: i.last?.items.map(x => x.id) })}>{L('Записать', 'Book')}</Btn></>}>
+  return <Sheet full title={c.name} foot={<><Btn i="pencil" onClick={() => open('ClientEdit', { id })}>{L('Изменить', 'Edit')}</Btn><Btn kind="main" i="plus" onClick={() => open('VisitEdit', { clientId: id, ...nextFree(today()), serviceIds: i.last?.items.map(x => x.id) })}>{L('Записать', 'Book')}</Btn></>}>
     {c.phone && <><p class="big">{C.showPhone(c.phone)}</p><div class="grid2"><Btn i="phone" onClick={() => N.openUrl('tel:' + c.phone)}>{L('Позвонить', 'Call')}</Btn><Btn i="message-circle" onClick={() => open('Send', { kind: 'invite', clientId: id, title: L('Приглашение', 'Invitation') })}>{L('Пригласить', 'Invite')}</Btn></div></>}
     {c.note && <p class="quote">{c.note}</p>}
     <div class="stats"><div><b>{i.done.length}</b><small>{L('визитов', 'visits')}</small></div><div><b>{money(i.spent)}</b><small>{L('всего', 'in total')}</small></div><div><b>{i.noshows}</b><small>{L('не пришёл', 'no-shows')}</small></div></div>
