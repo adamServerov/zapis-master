@@ -17,7 +17,7 @@ Rules were checked on 29–30 December 2026. If a store shows something differen
 
 ## Do this once
 
-**1. Fill in `app.config.json`** in the main folder: `developer`, `supportEmail`, `privacyUrl`, `buyMonthUrl`, `buyYearUrl`. The app shows them inside.
+**1. Fill in `app.config.json`** in the main folder: `privacyUrl`, `buyMonthUrl`, `buyYearUrl`. The app shows them inside.
 
 **2. Create two payment links** in YooKassa: 199 ₽ (month) and 1490 ₽ (year). Until they are filled in, the Buy buttons say that payment is not set up.
 
@@ -37,7 +37,7 @@ GitHub → **Settings → Secrets and variables → Actions → New repository s
 
 Stores reject files with `UNSIGNED` in the name: step 3 is missing.
 
-**5. Replace the words in square brackets** in the web pages and review notes: `[DEVELOPER]`, `[SUPPORT_EMAIL]`, `[DATE]`, `[RUSTORE_URL]`, `[TEST_KEY]`.
+**5. Replace the words in square brackets** in the web pages and review notes: `[RUSTORE_URL]`, `[TEST_KEY]`.
 
 ## Selling Premium
 1. Check in YooKassa that the payment has succeeded and the amount is right. A screenshot from the buyer proves nothing.
