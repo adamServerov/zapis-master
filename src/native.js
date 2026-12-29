@@ -35,7 +35,9 @@ export function setReminders(list) {
     if (await notifyState() !== 'granted') return;
     await LocalNotifications.createChannel({ id: 'visits', name: list.channel, importance: 4, visibility: 0 });
     const old = (await LocalNotifications.getPending()).notifications; if (old.length) await LocalNotifications.cancel({ notifications: old.map(n => ({ id: n.id })) });
-    if (list.items.length) await LocalNotifications.schedule({ notifications: list.items.map((n, i) => ({ id: i + 1, title: n.title, body: n.body, schedule: { at: n.at, allowWhileIdle: true }, isExactNotification: false, channelId: 'visits', smallIcon: 'ic_stat_okoshko', iconColor: '#0E6A58', extra: { date: n.date } })) });
+    // Without the right to exact alarms, ask Android for an approximate time instead of opening its settings page.
+    const exact = await LocalNotifications.checkExactNotificationSetting().then(r => r.exact_alarm === 'granted', () => false);
+    if (list.items.length) await LocalNotifications.schedule({ notifications: list.items.map((n, i) => ({ id: i + 1, title: n.title, body: n.body, schedule: { at: n.at, allowWhileIdle: true }, isExactNotification: exact, channelId: 'visits', smallIcon: 'ic_stat_okoshko', iconColor: '#0E6A58', extra: { date: n.date } })) });
   }).catch(e => console.warn('reminders', e));
 }
 export const onNotifyTap = f => native && LocalNotifications.addListener('localNotificationActionPerformed', e => f(e.notification.extra?.date));

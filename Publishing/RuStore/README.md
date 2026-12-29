@@ -14,7 +14,7 @@ File: **`okoshko-store-1.0.0.apk`**. The best first store for you: it is Russian
 5. Icon: `icon-512.png`. Screenshots: the five files in `screenshots/ru`, in order, 9:16.
 6. Category: Business (Бизнес) or Productivity. Age: 0+.
 7. Contacts: your support e-mail. Privacy policy: the link to `privacy.html` on your website.
-8. Data: nothing is sent to you. Permissions: notifications remind the master about visits.
+8. Data: nothing is sent to you. Permissions: notifications and exact alarms remind the master about visits on time.
 9. Payments: declare the external payment through YooKassa and both prices, 199 ₽ and 1490 ₽.
 10. Comment for the moderator: paste `review-notes.txt`, with your test key in place of `[TEST_KEY]`.
 11. «Отправить на модерацию». Usually up to 7 days, sometimes 2 weeks.

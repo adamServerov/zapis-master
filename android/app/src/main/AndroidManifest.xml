@@ -36,5 +36,7 @@
     </application>
 
     <!-- The app works without internet, so it does not ask for it. -->
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
+    <!-- Appointment reminders must come on time. Android gives calendar apps USE_EXACT_ALARM (13+); Android 12 uses the older permission. -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" tools:node="replace" />
 </manifest>
