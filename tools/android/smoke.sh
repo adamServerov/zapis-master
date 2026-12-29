@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Installs the release build on the emulator, opens it and checks that it draws and does not crash.
 set -u; PKG=$1; OUT=out/emulator; mkdir -p $OUT
+adb shell settings put global hide_error_dialogs 1
 adb install -r test.apk || exit 1
 adb logcat -c; adb shell am start -W -n $PKG/.MainActivity; sleep 25
 adb exec-out screencap -p > $OUT/1-start.png
