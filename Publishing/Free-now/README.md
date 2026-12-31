@@ -21,7 +21,7 @@ Repository **Settings → Pages → Deploy from a branch → main → / (root) �
 3. «Загрузить версию» → `okoshko-free-1.0.0.apk`.
 4. Copy the short text, full text and «Что нового» from `listing-ru.txt`.
 5. `icon-512.png` and the five pictures from `screenshots/ru`, 9:16.
-6. Category: Business (Бизнес). Age 0+. Free. Payments: **none**.
+6. Type and category: app, «Бизнес-сервисы». Age 0+. Free. Payments: **none**.
 7. E-mail adamsinov85@gmail.com, and the privacy link. Data: nothing is collected.
 8. Paste `review-notes.txt` → «Отправить на модерацию». Usually up to 7 days, sometimes 2 weeks.
 
