@@ -26,4 +26,8 @@ for (const s of ['cyrillic', 'cyrillic-ext', 'latin', 'latin-ext']) copyFileSync
 cpSync('static', out, { recursive: true });
 writeFileSync(join(out, 'sw.js'), readFileSync('static/sw.js', 'utf8').replace('__VERSION__', `${conf.version}-${Date.now()}`));
 for (const k of ['developer', 'supportEmail', 'privacyUrl', ...(edition === 'play' ? [] : ['buyMonthUrl', 'buyYearUrl'])]) if (!conf[k]) console.warn(`! app.config.json: "${k}" is empty`);
+if (process.argv.includes('--book')) { // the page behind the booking link; GitHub Pages serves it from /z/
+  rmSync('z', { recursive: true, force: true }); mkdirSync('z'); await build({ entryPoints: { book: 'src/book.js' }, bundle: true, minify: true, outdir: 'z', format: 'iife', target: ['chrome64', 'safari12'], supported: { destructuring: true, 'object-rest-spread': true }, legalComments: 'none' });
+  cpSync('src/book.html', 'z/index.html'); cpSync('static/icon-192.png', 'z/icon.png'); for (const s of ['cyrillic', 'latin']) copyFileSync(join(out, `onest-${s}.woff2`), `z/onest-${s}.woff2`);
+}
 console.log(`built ${out} (${edition})`);

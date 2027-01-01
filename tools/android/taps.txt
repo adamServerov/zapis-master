@@ -31,6 +31,24 @@ Share|Поделиться
 wait:4
 shot:9-share
 key:4
+share:Book Helen on Tuesday at 3pm, haircut and beard
+shot:9b-shared
+Book|Записать
+wait:2
+shot:9c-booked
+Helen
+Estimate|Смета
+Done:|Готово:
+wait:3
+shot:9d-estimate
+key:4
+key:4
+wait:1
+Free|Окошки
+Booking link|Ссылка для записи
+wait:1
+shot:9e-link
+key:4
 restart
 Clients|Клиенты
 Ruslan

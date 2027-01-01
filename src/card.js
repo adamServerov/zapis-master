@@ -42,4 +42,26 @@ export async function drawCard({ style, story, title, name, place, days, mark, e
   if (mark) { g.fillStyle = c.soft; g.font = font(500, 28); g.fillText(mark, P, H - (story ? 190 : 56)); }
   return cv;
 }
+const fonts = () => Promise.all([700, 500, 400].map(w => document.fonts.load(font(w, 40), 'Аа12₽'))).catch(() => {});
+/** Two photos in one picture, one above the other, filled edge to edge. */
+export async function drawPair({ style, before, after, labels, title, name, mark }) {
+  await fonts(); const W = 1080, H = 1920, c = STYLES[style] || STYLES.day, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'), foot = mark ? 250 : 210, half = (H - foot) / 2;
+  g.fillStyle = c.bg; g.fillRect(0, 0, W, H);
+  [before, after].forEach((im, i) => { const y = i * half, k = Math.max(W / im.naturalWidth, (half - 5) / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k; g.save(); g.beginPath(); g.rect(0, y, W, half - 5); g.clip(); g.drawImage(im, (W - w) / 2, y + (half - 5 - h) / 2, w, h); g.restore();
+    g.font = font(700, 46); const tw = g.measureText(labels[i]).width; g.fillStyle = i ? c.pane : 'rgba(10,20,24,.78)'; g.beginPath(); g.roundRect(48, y + (i ? 40 : 90), tw + 64, 88, 22); g.fill(); g.fillStyle = i ? c.paneInk : '#fff'; g.textBaseline = 'middle'; g.fillText(labels[i], 80, y + (i ? 40 : 90) + 46); });
+  g.textBaseline = 'alphabetic'; g.fillStyle = c.ink; let [t, s] = fit(g, title, W - 120, 68, 700, 36); g.fillText(t, 60, H - foot + 95); g.fillStyle = c.soft; [t, s] = fit(g, name, W - 120, 40, 500); g.fillText(t, 60, H - foot + 155); if (mark) { g.font = font(500, 27); g.fillText(mark, 60, H - 42); }
+  return cv;
+}
+/** An estimate the client can read on a phone. */
+export async function drawEstimate({ style, title, who, name, contact, rows, total, totalLabel, note, mark }) {
+  await fonts(); const c = STYLES[style] || STYLES.day, W = 1080, P = 76, cv = document.createElement('canvas'), g = cv.getContext('2d'), lines = (t, w, f) => { g.font = f; const o = []; let a = ''; for (const x of String(t).split(/\s+/)) { if (a && g.measureText(a + ' ' + x).width > w) { o.push(a); a = x; } else a = a ? a + ' ' + x : x; } if (a) o.push(a); return o; };
+  const R = rows.map(r => ({ ...r, l: lines(r.name, W - 2 * P - 300, font(500, 42)) })), N = note ? lines(note, W - 2 * P, font(400, 34)) : []; let H = 300 + R.reduce((n, r) => n + r.l.length * 52 + (r.sub ? 42 : 0) + 44, 0) + 210 + N.length * 46 + (N.length ? 30 : 0) + (mark ? 130 : 100); H = Math.max(H, 1080);
+  cv.width = W; cv.height = H; g.fillStyle = c.bg; g.fillRect(0, 0, W, H); g.textBaseline = 'alphabetic';
+  let y = 142, t; g.fillStyle = c.ink; [t] = fit(g, title, W - 2 * P, 88, 700, 44); g.fillText(t, P, y); y += 62; g.fillStyle = c.soft; [t] = fit(g, who, W - 2 * P, 38, 500); g.fillText(t, P, y); y += 50;
+  for (const r of R) { g.fillStyle = c.line; g.fillRect(P, y, W - 2 * P, 2); y += 58; g.fillStyle = c.ink; g.font = font(700, 42); g.textAlign = 'right'; g.fillText(r.sum, W - P, y); g.textAlign = 'left'; g.font = font(500, 42); r.l.forEach((x, i) => g.fillText(x, P, y + i * 52)); y += (r.l.length - 1) * 52; if (r.sub) { y += 42; g.fillStyle = c.soft; g.font = font(400, 32); g.fillText(r.sub, P, y); } y += 30; }
+  y += 14; g.fillStyle = c.pane; g.beginPath(); g.roundRect(P - 20, y, W - 2 * P + 40, 130, 28); g.fill(); g.fillStyle = c.paneInk; g.textBaseline = 'middle'; g.font = font(700, 46); g.fillText(totalLabel, P + 18, y + 67); g.textAlign = 'right'; g.font = font(700, 62); g.fillText(total, W - P - 18, y + 67); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; y += 190;
+  g.fillStyle = c.soft; g.font = font(400, 34); for (const x of N) { g.fillText(x, P, y); y += 46; }
+  [t] = fit(g, [name, contact].filter(Boolean).join(' · '), W - 2 * P, 36, 500); g.fillStyle = c.ink; g.fillText(t, P, H - (mark ? 92 : 56)); if (mark) { g.fillStyle = c.soft; g.font = font(500, 26); g.fillText(mark, P, H - 44); }
+  return cv;
+}
 export const toBlob = cv => new Promise(ok => cv.toBlob(ok, 'image/png'));

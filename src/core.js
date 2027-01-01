@@ -18,7 +18,7 @@ export const defaultHours = () => ({ 0: null, 1: [600, 1200], 2: [600, 1200], 3:
 
 export const emptyState = () => ({
   v: 1,
-  clients: [], services: [], visits: [],
+  clients: [], services: [], visits: [], waits: [], photos: [],
   settings: {
     ready: false, lang: null, name: '', place: '', phone: '', currency: '₽', trade: '',
     hours: defaultHours(), daysOff: [], step: 30, remindBefore: 30, evening: 1140,
@@ -197,7 +197,7 @@ export function premiumState(p, key, now = new Date()) {
 export const canAddClient = (s, on, play) => on || play || s.clients.length < FREE_CLIENTS;
 
 // ---------- backup ----------
-export const makeBackup = (s, now = new Date()) => JSON.stringify({ app: 'okoshko', v: 1, saved: now.toISOString(), data: { clients: s.clients, services: s.services, visits: s.visits, settings: s.settings } });
+export const makeBackup = (s, now = new Date()) => JSON.stringify({ app: 'okoshko', v: 1, saved: now.toISOString(), data: { clients: s.clients, services: s.services, visits: s.visits, waits: s.waits || [], settings: s.settings } });
 export function readBackup(text) {
   let b; try { b = JSON.parse(text); } catch { return null; }
   const d = b?.data, str = x => typeof x === 'string';
@@ -206,5 +206,5 @@ export function readBackup(text) {
   if (!d.services.every(c => str(c?.id) && str(c.name) && c.dur > 0)) return null;
   if (!d.visits.every(v => str(v?.id) && /^\d{4}-\d\d-\d\d$/.test(v.date) && Number.isFinite(v.start) && v.dur > 0)) return null;
   const e = emptyState();
-  return { clients: d.clients.map(c => ({ phone: '', note: '', ...c })), services: d.services, visits: d.visits.map(v => ({ items: [], price: 0, note: '', status: 'planned', ...v })), settings: { ...e.settings, ...d.settings, card: { ...e.settings.card, ...d.settings.card } } };
+  return { waits: Array.isArray(d.waits) ? d.waits.filter(w => str(w?.id) && str(w.clientId)) : [], clients: d.clients.map(c => ({ phone: '', note: '', ...c })), services: d.services, visits: d.visits.map(v => ({ items: [], price: 0, note: '', status: 'planned', ...v })), settings: { ...e.settings, ...d.settings, card: { ...e.settings.card, ...d.settings.card } } };
 }

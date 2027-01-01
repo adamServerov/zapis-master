@@ -24,11 +24,22 @@ export const TRADES = () => [
   { id: 'massage', icon: 'heart-pulse', name: L('Массаж', 'Massage'), list: [[L('Массаж спины', 'Back massage'), 40, 1800], [L('Общий массаж', 'Full body massage'), 90, 3500]] },
   { id: 'auto', icon: 'car', name: L('Детейлинг', 'Car detailing'), list: [[L('Комплексная мойка', 'Full wash'), 90, 2500], [L('Химчистка салона', 'Interior cleaning'), 480, 12000], [L('Полировка', 'Polishing'), 480, 15000]] },
   { id: 'tutor', icon: 'graduation-cap', name: L('Репетитор', 'Tutor'), list: [[L('Урок', 'Lesson'), 60, 1500], [L('Пробный урок', 'Trial lesson'), 30, 500]] },
+  { id: 'plumb', icon: 'droplets', name: L('Сантехник', 'Plumber'), out: 1, list: [[L('Замена смесителя', 'Tap replacement'), 60, 2000], [L('Прочистка засора', 'Drain cleaning'), 60, 2500], [L('Установка унитаза', 'Toilet installation'), 120, 4500], [L('Установка бойлера', 'Boiler installation'), 180, 5500]] },
+  { id: 'electric', icon: 'zap', name: L('Электрик', 'Electrician'), out: 1, list: [[L('Замена розетки', 'Socket replacement'), 30, 600], [L('Установка люстры', 'Chandelier installation'), 60, 1800], [L('Сборка щитка', 'Fuse box assembly'), 240, 7000], [L('Поиск неисправности', 'Fault finding'), 60, 2000]] },
+  { id: 'mechanic', icon: 'wrench', name: L('Автомастер', 'Car mechanic'), list: [[L('Замена масла', 'Oil change'), 45, 1200], [L('Замена колодок', 'Brake pads'), 90, 2500], [L('Диагностика', 'Diagnostics'), 60, 2000], [L('Шиномонтаж', 'Tyre change'), 60, 2800]] },
+  { id: 'welder', icon: 'flame', name: L('Сварщик', 'Welder'), out: 1, list: [[L('Ремонт ворот', 'Gate repair'), 120, 5000], [L('Сварка перил', 'Railing welding'), 240, 12000], [L('Замер и расчёт', 'Measuring and quote'), 60, 1000]] },
+  { id: 'handy', icon: 'hammer', name: L('Мастер на час', 'Handyman'), out: 1, list: [[L('Сборка мебели', 'Furniture assembly'), 120, 3000], [L('Навесить полку', 'Hang a shelf'), 45, 900], [L('Мелкий ремонт', 'Small repairs'), 60, 1500]] },
+  { id: 'clean', icon: 'spray-can', name: L('Уборка', 'Cleaning'), out: 1, list: [[L('Уборка квартиры', 'Flat cleaning'), 180, 4000], [L('Мойка окон', 'Window cleaning'), 90, 2500]] },
+  { id: 'photo', icon: 'camera', name: L('Фотограф', 'Photographer'), list: [[L('Портретная съёмка', 'Portrait session'), 60, 4000], [L('Семейная съёмка', 'Family session'), 90, 6000]] },
   { id: 'other', icon: 'sparkles', name: L('Другое', 'Other'), list: [[L('Услуга', 'Service'), 60, 1000]] },
 ];
 export const TEMPLATES = () => ({
   remind: L('Здравствуйте, {name}! Напоминаю о записи: {date} в {time}, {service}. {place} Если планы изменились, напишите мне, пожалуйста.', 'Hello, {name}! A reminder of your visit: {date} at {time}, {service}. {place} If your plans change, please let me know.'),
   confirm: L('{name}, вы записаны: {date} в {time}, {service}. {place}', '{name}, you are booked: {date} at {time}, {service}. {place}'),
   invite: L('Здравствуйте, {name}! Пора повторить визит. Свободно: {free}. Какое время вам удобно?', 'Hello, {name}! It is time for your next visit. Free times: {free}. Which one suits you?'),
+  slot: L('Здравствуйте, {name}! Освободилось время: {date} в {time}. Хотите занять его?', 'Hello, {name}! A time has opened up: {date} at {time}. Would you like to take it?'),
+  deposit: L('{name}, чтобы закрепить за вами {date} в {time}, переведите, пожалуйста, предоплату {sum}. {pay} Она войдёт в стоимость.', '{name}, to keep {date} at {time} for you, please send a deposit of {sum}. {pay} It is part of the price.'),
+  way: L('{name}, выезжаю к вам. Буду примерно через {min}.', '{name}, I am on my way. I will be there in about {min}.'),
+  thanks: L('{name}, спасибо, что пришли! Если всё понравилось, оставьте, пожалуйста, отзыв. {link}', '{name}, thank you for coming! If you liked it, please leave a review. {link}'),
 });
 export const template = k => S.settings.templates?.[k]?.trim() || TEMPLATES()[k];

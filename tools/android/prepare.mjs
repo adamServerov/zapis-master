@@ -27,9 +27,9 @@ if (!m.includes('tools:node')) m = m.replace('<!-- Permissions -->', '<!-- The a
 if (look.portrait && !m.includes('screenOrientation')) m = m.replace('android:launchMode="singleTask"', 'android:launchMode="singleTask"\n            android:screenOrientation="' + look.portrait + '"');
 w('android/app/src/main/AndroidManifest.xml', m);
 for (const d of ['values', 'values-night', 'values-en']) mkdirSync(`${res}/${d}`, { recursive: true });
-const strings = n => `<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="app_name">${n}</string>\n    <string name="title_activity_main">${n}</string>\n</resources>\n`;
-w(`${res}/values/strings.xml`, strings(conf.appName).replace('</resources>', `    <string name="package_name">${conf.appId}</string>\n    <string name="custom_url_scheme">${conf.appId}</string>\n</resources>`));
-w(`${res}/values-en/strings.xml`, strings(look.nameEn));
+const strings = (n, share) => `<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="app_name">${n}</string>\n    <string name="title_activity_main">${n}</string>\n    <string name="share_label">${share}</string>\n</resources>\n`;
+w(`${res}/values/strings.xml`, strings(conf.appName, 'Записать в Окошко').replace('</resources>', `    <string name="package_name">${conf.appId}</string>\n    <string name="custom_url_scheme">${conf.appId}</string>\n</resources>`));
+w(`${res}/values-en/strings.xml`, strings(look.nameEn, 'Book in Okoshko'));
 const colors = c => `<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="screen">${c}</color>\n    <color name="ic_launcher_background">${look.iconBackground}</color>\n</resources>\n`;
 w(`${res}/values/colors.xml`, colors(look.screen)); w(`${res}/values-night/colors.xml`, colors(look.screenNight));
 w(`${res}/values/ic_launcher_background.xml`, '<?xml version="1.0" encoding="utf-8"?>\n<resources></resources>\n');

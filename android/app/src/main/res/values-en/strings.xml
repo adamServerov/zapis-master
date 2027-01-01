@@ -2,4 +2,5 @@
 <resources>
     <string name="app_name">Okoshko</string>
     <string name="title_activity_main">Okoshko</string>
+    <string name="share_label">Book in Okoshko</string>
 </resources>

@@ -1,4 +1,4 @@
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, registerPlugin } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
@@ -41,3 +41,6 @@ export function setReminders(list) {
   }).catch(e => console.warn('reminders', e));
 }
 export const onNotifyTap = f => native && LocalNotifications.addListener('localNotificationActionPerformed', e => f(e.notification.extra?.date));
+// Text that the owner sends here from a messenger with "Share" or from the text selection menu.
+const Shared = native ? registerPlugin('Shared') : null;
+export const takeShared = async () => { if (native) try { return (await Shared.take()).text || ''; } catch { return ''; } const t = new URLSearchParams(location.search).get('text') || ''; if (t) history.replaceState(null, '', location.pathname); return t; };
