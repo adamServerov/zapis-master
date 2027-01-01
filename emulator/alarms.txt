@@ -1,0 +1,16 @@
+    RTC_WAKEUP #30: Alarm{89fde72 type 0 origWhen 1798882200000 whenElapsed 40441626 app.okoshko}
+      tag=*walarm*:app.okoshko/com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher
+      type=RTC_WAKEUP origWhen=2027-01-02 09:30:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x5
+      policyWhenElapsed: requester=+11h11m46s586ms app_standby=-4s607ms device_idle=-- battery_saver=-4s607ms
+      whenElapsed=+11h11m46s586ms maxWhenElapsed=+11h11m46s586ms
+      operation=PendingIntent{4a2c3: PendingIntentRecord{162e740 app.okoshko broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED_WAKEUP #31: Alarm{5122679 type 2 origWhen 43244927 whenElapsed 43244927 com.google.android.networkstack}
+      tag=*walarm*:DhcpClient.wlan0.RENEW
+      type=ELAPSED_WAKEUP origWhen=+11h58m29s887ms window=0 exactAllowReason=listener repeatInterval=0 count=0 flags=0x9
+--
+          type=RTC_WAKEUP tag=*walarm*:app.okoshko/com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher 
+          policyWhenElapsed: requester=+11h11m46s586ms app_standby=-4s666ms device_idle=-- battery_saver=-4s666ms
+  
+  Top Alarms:
+    +1s459ms running, 0 wakeups, 1 alarms: 1000:android
