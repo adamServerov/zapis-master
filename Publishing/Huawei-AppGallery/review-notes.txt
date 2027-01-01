@@ -1,7 +1,9 @@
 Регистрация не нужна. Приложение работает без интернета, все экраны находятся внутри него: это не сайт.
 Как проверить: выберите профессию → «Дальше». Нажмите «Записать», введите имя клиента, добавьте его, выберите услугу и сохраните. Вкладка «Окошки» делает картинку со свободным временем.
 Уведомления нужны, чтобы напоминать мастеру о записях. От них можно отказаться.
+Новое: строка «Кого и когда записать?» понимает фразу, например «Запиши Марьям завтра в три». Ссылка для записи открывает в браузере страницу на GitHub Pages со свободным временем; само приложение доступа в интернет не просит.
 
 No account is needed. The app works without internet and all screens are inside it: it is not a website.
 To check: pick a profession → Next. Tap Book, type a client name, add the client, choose a service and save. The Free tab makes a picture of free times.
 Notifications remind the master about visits and can be declined.
+New: the "Who and when?" line understands a phrase such as "Book Mary tomorrow at 3pm". The booking link opens a page on GitHub Pages in the browser; the app itself does not ask for internet access.

@@ -10,7 +10,7 @@ The free app and the Premium app are the same app with the same signing key. Pre
 5. Buy one key yourself, from start to finish, before you tell people about it.
 
 ## What changes in the project
-In `app.config.json`: `buyMonthUrl`, `buyYearUrl`, `privacyUrl`, `version` → `1.1.0`, `versionCode` → `2`. Saving starts **Actions → Build app**; the files appear in the `builds` branch and must be signed with the same `okoshko-release.jks`. Then copy `index.html` from this folder over the website's start page (fix the picture links) and rebuild the web app with `--edition=store`.
+In `app.config.json`: `buyMonthUrl`, `buyYearUrl`, `privacyUrl`, `version` → `1.2.0`, `versionCode` → `3`. Saving starts **Actions → Build app**; the files appear in the `builds` branch and must be signed with the same `okoshko-release.jks`. Then copy `index.html` from this folder over the website's start page (fix the picture links) and rebuild the web app with `--edition=store`.
 
 ## Selling a key
 Check the payment in YooKassa, then run this on your computer, with the private file outside the repository:

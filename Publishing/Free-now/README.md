@@ -4,8 +4,8 @@ This folder has everything for the first release. This edition has **no Premium,
 
 | File | Use it for |
 |---|---|
-| `okoshko-free-1.0.0.apk` | RuStore, Uptodown, APKPure, NashStore, Huawei |
-| `okoshko-free-1.0.0.aab` | Google Play |
+| `okoshko-free-1.1.0.apk` | RuStore, Uptodown, APKPure, NashStore, Huawei |
+| `okoshko-free-1.1.0.aab` | Google Play |
 | `listing-ru.txt`, `listing-en.txt` | Name, descriptions, "what's new" |
 | `icon-512.png`, `feature-*.png`, `screenshots` | Pictures |
 | `review-notes.txt` | Comment for the moderator |
@@ -18,7 +18,7 @@ Repository **Settings → Pages → Deploy from a branch → main → / (root) �
 ## 2. RuStore
 1. Pass the Gosuslugi check once for your account: https://console.rustore.ru → «Разработчик» → VK Business ID → «Подтвердить профиль» → Госуслуги.
 2. «Приложения» → «Добавить приложение» → name from `listing-ru.txt`.
-3. «Загрузить версию» → `okoshko-free-1.0.0.apk`.
+3. «Загрузить версию» → `okoshko-free-1.1.0.apk`.
 4. Copy the short text, full text and «Что нового» from `listing-ru.txt`.
 5. `icon-512.png` and the five pictures from `screenshots/ru`, 9:16.
 6. Type and category: app, «Бизнес-сервисы». Age 0+. Free. Payments: **none**.

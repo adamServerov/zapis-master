@@ -4,7 +4,7 @@
 
 One folder per platform. Each has the app file, icon, pictures, texts and a step-by-step guide.
 
-**The app files here are version 1.0.0, signed and accepted by an Android 15 emulator test.** The Buy buttons in them do not work yet, because there are no payment links. Finish steps 1–4 below before you publish anywhere that sells Premium.
+**The free files (Free-now, Google Play, Huawei, Samsung) are version 1.1.0 with the new tools. The Premium files below are still 1.0.0 and will be rebuilt when the payment links exist. All are signed and accepted by an Android 15 emulator test.** The Buy buttons in them do not work yet, because there are no payment links. Finish steps 1–4 below before you publish anywhere that sells Premium.
 
 | Order | Platform | Can you do it now? |
 |---|---|---|
@@ -39,8 +39,8 @@ GitHub → **Settings → Secrets and variables → Actions → New repository s
 | File | For |
 |---|---|
 | `okoshko-store-1.0.0.apk` | RuStore, NashStore, Uptodown, APKPure |
-| `okoshko-play-1.0.0.aab` | Google Play, Samsung |
-| `okoshko-play-1.0.0.apk` | Huawei |
+| `okoshko-play-1.1.0.aab` | Google Play, Samsung |
+| `okoshko-play-1.1.0.apk` | Huawei |
 
 Stores reject files with `UNSIGNED` in the name: step 3 is missing.
 

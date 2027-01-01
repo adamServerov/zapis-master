@@ -1,6 +1,6 @@
 # Google Play
 
-File: **`okoshko-play-1.0.0.aab`**. This edition is free and never mentions Premium, because Google does not pay out to Russian bank accounts and forbids sending people to other payment pages. It has no client limit and no Premium features. Do not add prices or shop links to this listing.
+File: **`okoshko-play-1.1.0.aab`**. This edition is free and never mentions Premium, because Google does not pay out to Russian bank accounts and forbids sending people to other payment pages. It has no client limit and no Premium features. Do not add prices or shop links to this listing.
 
 1. Register at https://play.google.com/console as a personal account: one-time $25, and Russian cards are declined. Pass the identity check.
 2. **Create app** → name from the listing, App, Free.

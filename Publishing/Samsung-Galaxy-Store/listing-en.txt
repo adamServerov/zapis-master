@@ -2,24 +2,35 @@ NAME
 Okoshko: client booking
 
 SHORT DESCRIPTION
-Bookings, clients, reminders and a picture of your free times.
+Book by phrase, a booking link, reminders, estimates and income.
 
 FULL DESCRIPTION
-Okoshko is an appointment book for people who work on their own: barbers, nail and brow artists, massage therapists, car detailers and tutors.
+Okoshko helps people who work on their own: barbers, nail and brow artists, massage therapists, plumbers, electricians, car mechanics and tutors.
 
-SEE YOUR DAY
-Visits sit on a timeline and free gaps are highlighted. Tap a gap to book a client. The app warns you if the time is taken.
+SAY IT AND THE CLIENT IS BOOKED
+"Book Mary tomorrow at 3pm, manicure." Dictate with your keyboard's microphone or paste a client's message. The app understands the name, day, time and service and checks that the time is free.
 
-A PICTURE OF YOUR FREE TIMES
-The app puts your free times for the next days into a neat picture. Post it to a story, a status or a chat.
+CLIENTS BOOK BY LINK
+Send a link with your free times. The client picks a service and a time, and you get a ready message. The booking is final when you confirm it.
 
-REMINDERS
-In the evening the app reminds you about tomorrow. Tap a client and your SMS app or messenger opens with the text ready. You press send.
+A REPLACEMENT WHEN SOMEBODY CANCELS
+The app suggests who could take the free time and prepares the message.
 
-CLIENTS AND INCOME
-Phone number, notes and visit history for every client. Monthly income and average price.
+FEWER NO-SHOWS
+See who did not come before. The deposit request is already written, and the money goes straight to you.
 
-Works without internet or an account. No ads. Clients and visits are stored only on your phone, and you can save a backup file.
+BEFORE AND AFTER PHOTOS, ESTIMATES
+Two photos become a picture for your story. Work and materials become a neat estimate.
+
+YOUR GOAL AND THE VALUE OF AN HOUR
+Set a monthly goal and see which service earns the most per hour.
+
+VISITS TO CLIENTS
+The address, the route and an "On my way" message in one tap.
+
+Also: a calendar, a picture of your free times, reminders, client history and monthly income.
+
+Bookings work without internet or an account. No ads. Clients are stored only on your phone, and you can save a backup file. You send every message yourself.
 
 WHAT'S NEW
-First version: calendar, clients, reminders, free times picture and income.
+Book with one phrase, a booking link, replacements for cancelled visits, deposits, before and after photos, estimates, a monthly goal, visits to clients and new professions.

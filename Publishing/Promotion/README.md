@@ -14,3 +14,5 @@ Do not use the video on Google Play, Huawei or Samsung, because it shows paid pi
 
 ## English, for AlternativeTo and Product Hunt
 Okoshko: an appointment book for solo masters. It turns your free times into a picture for stories and writes the reminder for each client. Works offline, no account.
+
+- `Okoshko-8-features-no-sound.mp4`: 8 features of version 1.1 with examples, Russian, 70 seconds, no sound

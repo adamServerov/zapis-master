@@ -1,6 +1,6 @@
 # Samsung Galaxy Store
 
-File: **`okoshko-play-1.0.0.aab`**. **Blocked for a private person today:** even free apps need Commercial Seller status and a company **D-U-N-S number**. Come back once you have a registered business.
+File: **`okoshko-play-1.1.0.aab`**. **Blocked for a private person today:** even free apps need Commercial Seller status and a company **D-U-N-S number**. Come back once you have a registered business.
 
 1. Register at https://seller.samsungapps.com and request Commercial Seller status (up to 2–3 weeks).
 2. **Add New App → Android** and upload the AAB with **your own** signing key.
