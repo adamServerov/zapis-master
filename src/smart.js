@@ -70,7 +70,7 @@ export function parseBooking(text, s, now = new Date()) {
   const words = () => low(raw).split(' ').filter(w => w.length > 2);
   for (let pass = 0; pass < 3; pass++) {
     const have = words(); let best = null;
-    for (const x of s.services) { if (r.serviceIds.includes(x.id)) continue; const w = low(x.name).split(/[^a-zа-я0-9]+/).filter(y => y.length > 2), hit = w.filter(y => have.some(h => h === y || near(h, y))); if (!hit.length) continue; const score = hit.length * 2 - (w.length - hit.length) * .9; if (score > 0 && (!best || score > best.score)) best = { score, x, hit }; }
+    for (const x of s.services) { if (r.serviceIds.includes(x.id)) continue; const w = low(x.name).split(/[^a-zа-я0-9]+/).filter(y => y.length > 2), hit = w.filter(y => have.some(h => h === y || near(h, y))); if (!hit.length) continue; const extra = w.filter(y => !hit.includes(y)); /* an unsaid word that is a service of its own («борода») counts against more */ const score = hit.length * 2 - extra.reduce((n, y) => n + (s.services.some(z => z.id !== x.id && low(z.name).split(/[^a-zа-я0-9]+/).includes(y)) ? 1.3 : .9), 0); if (score > 0 && (!best || score > best.score)) best = { score, x, hit }; }
     if (!best) break; r.serviceIds.push(best.x.id);
     raw = raw.split(' ').map(w => (w && best.hit.some(y => low(w) === y || near(w, y)) ? '' : w)).join(' ').replace(/^ ?/, ' ') + ' ';
   }

@@ -23,6 +23,7 @@ const cases = [
   ['просто текст без смысла', ['', undefined, null, '']],
 ];
 for (const [t, want] of cases) test('phrase: ' + t, () => assert.deepEqual(P(t), want));
+test('a plain word picks the plain service, in any order of the list', () => { for (const rev of [0, 1]) { const s = st(); s.services = s.services.filter(x => 'def'.includes(x.id)); if (rev) s.services.reverse(); assert.deepEqual(M.parseBooking('Руслана завтра в три на стрижку', s, now).serviceIds, ['d']); assert.deepEqual(M.parseBooking('Руслана завтра в три на стрижку и бороду', s, now).serviceIds, ['e']); } });
 test('phone is found, known number finds the client, and is not taken for a date or time', () => {
   const r = M.parseBooking('Это Лейла, 8 900 222-33-44, завтра в 16:00', st(), now); assert.equal(r.phone, '+79002223344'); assert.equal(r.name, 'Лейла'); assert.equal(r.start, 960);
   assert.equal(M.parseBooking('+7 900 111 22 33 завтра', st(), now).clientId, '1');

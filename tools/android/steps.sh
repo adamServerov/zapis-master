@@ -1,8 +1,12 @@
 # Taps through the first screens of Okoshko by their position in the page (the emulator is 1080x2400, 420 dpi).
 PKG=$1; OUT=$2; W=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1); echo "screen $W"
 adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb exec-out cat /sdcard/u.xml > $OUT/ui.xml
+# The emulator's own "isn't responding" window can cover the app: press Wait.
+calm() { for k in 1 2 3; do adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb exec-out cat /sdcard/u.xml | grep -q "responding" || return 0; adb shell input tap $(adb exec-out cat /sdcard/u.xml | python3 tools/android/find.py "Wait|Close app"); sleep 4; done; }
+calm
 tap() {
   for try in 1 2 3; do
+    [ $try = 1 ] || calm
     adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1
     if P=$(adb exec-out cat /sdcard/u.xml | python3 tools/android/find.py "$1"); then adb shell input tap $P; sleep 2; return; fi
     sleep 2
